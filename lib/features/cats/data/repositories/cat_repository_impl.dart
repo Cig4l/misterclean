@@ -20,6 +20,8 @@ class CatRepositoryImpl implements CatRepository {
   @override
   Future<List<Cat>> getCats({required int page}) async {
     try {
+      // ! 2.1.3. Comments
+      // ? Si le code est clair pas besoin de commentaires
       // Call the remote data source to get the list of cat models
       final models =
           await remoteDataSource.getCats(page, ApiConstants.defaultLimit);

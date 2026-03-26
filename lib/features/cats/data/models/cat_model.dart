@@ -20,6 +20,8 @@ class CatModel extends Cat {
     );
   }
 
+  // ! 1.1.3 L — Liskov Substitution Principle (LSP)
+  // ? Remove Cat-CatModel's parent-child relationship 
   @override
   String describe() {
     throw UnsupportedError('CatModel should not be described directly');

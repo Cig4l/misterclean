@@ -6,6 +6,8 @@ import '../../domain/entities/cat.dart';
 import '../../domain/usecases/filter_cats.dart';
 import '../../domain/usecases/get_cats.dart';
 
+// ! 2.1.3. Comments
+// ? Si le code est clair pas besoin de commentaires
 // --- Cat Notifier Provider ---
 final catNotifierProvider =
     NotifierProvider<CatNotifier, CatListState>(CatNotifier.new);
@@ -36,6 +38,8 @@ class CatNotifier extends Notifier<CatListState> {
   String status = 'idle';
 
   String _getStatusMessage() {
+    // ! 3.1.2. Enum switch case
+    // ? Remplacer par switch case + enum status
     if (status == 'loading') {
       return 'Loading Cats';
     } else if (status == 'succes') {
@@ -54,6 +58,7 @@ class CatNotifier extends Notifier<CatListState> {
 
   Future<void> fetchCats() async {
     status = 'loading';
+    // ! 1.2.5. DRY (Don't Repeat Yourself)
     state = CatListState(
       allCats: state.allCats,
       displayedCats: state.displayedCats,
@@ -75,6 +80,7 @@ class CatNotifier extends Notifier<CatListState> {
       }
 
       status = 'success';
+      // ! 1.2.5. DRY (Don't Repeat Yourself)
       state = CatListState(
         allCats: allCats,
         displayedCats: allCats,
@@ -98,6 +104,7 @@ class CatNotifier extends Notifier<CatListState> {
     final filtered = await filterCatsUseCase(
       FilterCatsParams(cats: state.allCats, query: query),
     );
+    // ! 1.2.5. DRY (Don't Repeat Yourself)
     state = CatListState(
       allCats: state.allCats,
       displayedCats: filtered,

@@ -25,9 +25,15 @@ class CatRemoteDataSourceImpl implements CatRemoteDataSource {
   CatRemoteDataSourceImpl({required this.httpClient});
 
   @override
+  // ! 1.1.1 S — Single Responsibility Principle (SRP) / Curly's Law
   Future<List<CatModel>> getCats(int page, int limit) async {
     String path;
+    // ! 3.1.2. Enum switch case
+    // ? Remplacer par switch case + enum apiVersions
     if (apiVersion == 'v1') {
+      // ! 1.1.2 O — Open/Closed Principle (OCP)
+      // ! 3.1.1. Évitez les données "hard-codées"
+      // ? Les mettre dans une enum de path ou dans un fichier avec les constantes globales ?
       path = '/v1/breeds';
     } else if (apiVersion == 'v2') {
       path = '/v2/breeds';
